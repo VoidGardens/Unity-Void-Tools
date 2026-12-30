@@ -1,6 +1,6 @@
 # Void Tools
 
-A collection of small, focused Unity Editor productivity tools. Most live under the **VoidGardens** editor menu or in component context menus, and all ship in the `VoidTools` assembly (`VoidTools.asmdef`), Editor-only.
+A collection of small, focused Unity Editor productivity tools. Most live under the **VoidGardens** editor menu or in component context menus. Grayscale View has its own Editor-only HDRP assembly; the other tools use `VoidTools.asmdef`.
 
 ## Requirements
 - Unity 2019.1 or newer
@@ -33,6 +33,15 @@ Prepares one or more selected scene objects to become prefabs: unpacks any prefa
 ### Quick Screenshot
 `VoidGardens/Screenshot/...` (Ctrl/Cmd+Shift+S to capture)
 Captures a timestamped PNG screenshot of the Game view while in Play Mode. Configure and reveal the save folder from the same menu (defaults to a `Screenshots` folder next to `Assets`).
+
+### Grayscale View (HDRP 17+, Unity 6)
+`VoidGardens/Grayscale/Toggle Grayscale` — **Ctrl/Cmd+Shift+G**, rebindable in Unity's Shortcuts window.
+
+Preview Scene and Game cameras in grayscale in both Edit and Play Mode. Both views are selected by default; the **Scene View** and **Game View** menu checkboxes choose which views the master toggle affects. State survives script reloads and Play Mode transitions for the current Editor session, and starts off after restarting Unity. No scene objects, volume profiles, camera settings, or project settings are changed; the effect is excluded from player builds.
+
+Uses relative luminance of linear sRGB/Rec.709 RGB: `Y = 0.2126 R + 0.7152 G + 0.0722 B`, then lets Unity encode for display. It runs after tone mapping and color grading, so it checks the rendered art's values. Neutral grays and alpha are preserved. This is a luminance-preserving value check, not HSV Value, HSL Lightness, or a simple RGB average. There is no single universal artistic grayscale; perceived brightness also depends on color, surrounding values, and viewing conditions. Reference: [W3C relative luminance](https://www.w3.org/TR/WCAG21/relative-luminance.html).
+
+Requires **Custom Pass** support in the HDRP asset and the camera's Frame Settings. Editor gizmos, window chrome, and Screen Space Overlay UI composited later are not converted. Intended for standard SDR/sRGB output; HDR display output and XR have not been validated. Other render pipelines are not supported. The HDRP-specific assembly is conditionally enabled when HDRP 17+ is installed.
 
 ### Select By Material
 Context menu on `Renderer` / `Material` components

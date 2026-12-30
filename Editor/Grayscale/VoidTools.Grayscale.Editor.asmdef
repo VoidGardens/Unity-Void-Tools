@@ -1,0 +1,11 @@
+{
+    "name": "VoidTools.Grayscale.Editor",
+    "rootNamespace": "VoidTools",
+    "references": ["Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.HighDefinition.Runtime"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true,
+    "defineConstraints": ["VOIDTOOLS_HDRP"],
+    "versionDefines": [
+        { "name": "com.unity.render-pipelines.high-definition", "expression": "17.0.0", "define": "VOIDTOOLS_HDRP" }
+    ]
+}
